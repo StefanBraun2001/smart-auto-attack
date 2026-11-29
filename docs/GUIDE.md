@@ -5,7 +5,8 @@ Releases page for anyone still on that version). Auto-attacks whatever's
 under your crosshair, with conditions on top so it doesn't overflow farms,
 break your sword, or hit things you didn't mean to.
 
-**This mod cannot attack players at all** - see "Player targeting" below.
+**This mod is made for mob farms, not PVP.** It doesn't target players by
+default - see "Player targeting" below.
 
 ## Installation
 
@@ -185,20 +186,32 @@ silently under-cover if this used tags instead.
 
 ## Player targeting
 
-This mod **cannot attack players**, full stop - not configurable, and the
-blacklist/whitelist can't override it. This is a Modrinth Content Rules
-requirement (3.3d: "automatic or assisted PvP combat" needs a genuine
-server-side opt-in, which this project doesn't implement). The exclusion
-is checked unconditionally, including in blind-swing mode (Require target
-detected off) - no toggle combination brings player targeting back in this
-build, and the mod won't even swing while your crosshair is on a player.
+**Prevent player targeting** (default: on): the mod never attacks a player
+under your crosshair, and doesn't even swing while it's on one. This also
+applies in blind-swing mode (Require target detected off), and the
+blacklist/whitelist can't override it.
 
-Past `_AP` ("attacks players") releases without this restriction remain on
-the [Releases](../../../releases) page for historical use, but that variant
-is no longer maintained. Read the warnings on those release notes before
-using one - automated combat against other players is very likely to
-violate a typical server's rules and get flagged by anti-cheat regardless
-of what the mod is called.
+With it off, players follow the same rules as any other entity. With the
+default BLACKLIST mode and an empty list they **will** be attacked; add
+`minecraft:player` to the list to leave them out. Under WHITELIST they're
+only attacked if `minecraft:player` is listed. With Require target detected
+off, the filter list is bypassed, so any player under your crosshair is
+attacked. Presets never change this setting.
+
+**Turning it off is at your own risk.** The mod's primary intent is mob
+farming, not PVP. On multiplayer servers, automated combat against other
+players is very likely to break the rules and be flagged by anti-cheat, and
+**can lead to a ban**. Only do it on servers you own or where you have
+explicit permission.
+
+**Spears:** the protection checks what is under your crosshair. A spear
+thrust can also hit other entities along its line, so even with the
+protection on, don't rely on it to spare a player standing behind your
+target.
+
+The older separate `_AP` ("attacks players") builds are no longer
+maintained. Their past releases remain on the
+[Releases](../../../releases) page.
 
 ## Auto-eat
 

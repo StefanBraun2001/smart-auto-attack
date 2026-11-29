@@ -103,6 +103,9 @@
 	"text.autoconfig.smartautoattack.option.paranoiaSwitchEnabled": "Paranoia switch",
 	"text.autoconfig.smartautoattack.option.paranoiaSwitchEnabled.@Tooltip": "Off (default). On: don't fully trust Regeneration - still pause-and-eat when triggered even while regenerating, so hunger never goes untended. Needs Eat to regenerate health and Auto-eat both on.",
 
+	"text.autoconfig.smartautoattack.option.preventPlayerTargeting": "Prevent player targeting",
+	"text.autoconfig.smartautoattack.option.preventPlayerTargeting.@Tooltip": "On (default): never attacks or swings at a player under the crosshair. Off: players follow the filter list like any other entity. Turning this off is at your own risk and can get you banned on multiplayer servers.",
+
 	"text.autoconfig.smartautoattack.option.filterMode": "Target filter mode",
 	"text.autoconfig.smartautoattack.option.filterMode.@Tooltip": "BLACKLIST: attack anything except the list below. WHITELIST: only attack the list below.",
 

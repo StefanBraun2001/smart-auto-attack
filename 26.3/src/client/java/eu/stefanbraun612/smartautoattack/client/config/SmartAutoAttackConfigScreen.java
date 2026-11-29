@@ -313,6 +313,13 @@ public class SmartAutoAttackConfigScreen {
 
 		ConfigCategory targeting = builder.getOrCreateCategory(category("targeting"));
 
+		targeting.addEntry(entryBuilder
+				.startBooleanToggle(option("preventPlayerTargeting"), config.preventPlayerTargeting)
+				.setDefaultValue(defaults.preventPlayerTargeting)
+				.setTooltip(tooltip("preventPlayerTargeting"))
+				.setSaveConsumer(v -> config.preventPlayerTargeting = v)
+				.build());
+
 		EnumListEntry<SmartAutoAttackConfig.TargetFilterMode> filterMode = entryBuilder
 				.startEnumSelector(option("filterMode"), SmartAutoAttackConfig.TargetFilterMode.class, config.filterMode)
 				.setDefaultValue(defaults.filterMode)

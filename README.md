@@ -4,7 +4,7 @@ Client-side Fabric mod. Auto-attacks whatever's under your crosshair, with
 conditions on top so it doesn't overflow farms, break your sword, or hit
 things you didn't mean to.
 
-Current build: **B0.5.6** (beta), **MC 26.3 only** (26.2 support
+Current build: **B0.5.7** (beta), **MC 26.3 only** (26.2 support
 was dropped once 26.3 released; 1.20.4 support was dropped earlier, as of
 A0.4). Older 26.2 builds remain available on the
 [Releases](../../releases) page for anyone still on that version. Grab a
@@ -12,11 +12,11 @@ built jar from the [Releases](../../releases) page, or build from source
 with `./gradlew build` inside `26.3/`. See [docs/GUIDE.md](docs/GUIDE.md)
 for a full walkthrough of every setting.
 
-**This mod cannot attack players** (see "Player targeting" below) - this was
-done to comply with ModRinth's rules. Even after removal from ModRinth,
-there is no plan to restore the ability to attack players, as this mod
-isn't designed as a PVP aid, but rather a tool to make AFK-sessions at
-mob farms easier and safer to use.
+**This mod is made for mob farms, not PVP.** Its purpose is to make AFK
+sessions at mob farms easier and safer. By default it doesn't target
+players. You can turn that protection off, **at your own risk - on
+multiplayer servers this can get you banned** (see "Player targeting"
+below).
 
 **GitHub-only, not on Modrinth.** A subsequent, silent change to
 Modrinth's rules disqualifies this mod from that platform, so GitHub
@@ -63,9 +63,9 @@ Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
 - "Use more tools": rotates to another hotbar weapon when the current one's
   durability guard trips - by keyword (default `sword`), by weapon
   category (any material), or requiring an exact item match.
-- Entity blacklist/whitelist (players excluded unconditionally - see
-  below), with an optional one-click exclusion for every boat/minecart
-  variant under blacklist mode.
+- Entity blacklist/whitelist, with an optional one-click exclusion for every
+  boat/minecart variant under blacklist mode, and player protection that is
+  on by default (see below).
 - Auto-eat with a configurable hunger threshold, either from one fixed
   slot or the first eligible food anywhere in the hotbar, and a choice of
   how much to eat per trigger: one bite, as much as won't waste nutrition
@@ -91,23 +91,27 @@ Full feature/config documentation lives in [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Player targeting
 
-This mod cannot attack players under any configuration -
-the exclusion is hardcoded and checked unconditionally (including in
-blind-swing mode, where blacklist/whitelist would otherwise be bypassed
-entirely). This restriction was originally required by Modrinth Content
-Rules 3.3d ("automatic or assisted PvP combat" needs a genuine server-side
-opt-in, which this project doesn't implement) and remains in place in this
-build.
+The primary intent of this mod is mob farming, not PVP. **Prevent player
+targeting** (Targeting tab, on by default) stops the mod from attacking a
+player under your crosshair, and from swinging at one at all. It applies in
+blind-swing mode too, and the blacklist/whitelist can't override it.
 
-An **uncensored** variant without this restriction was previously
-maintained as a separate `_AP` ("attacks players") build. Past releases
-tagged `_AP` remain available on the [Releases](../../releases) page, but
-that variant is no longer actively maintained or updated - only the build
-above continues to receive new features. Use any
-existing `_AP` build only on servers you own or have explicit permission
-on; automated combat against other players is very likely to violate a
-typical server's rules and get flagged by anti-cheat regardless of what
-the mod is called.
+You can turn it off. Players are then treated like any other entity: with
+the default blacklist mode and an empty list, they **will** be attacked
+unless you add `minecraft:player` to the list.
+
+**Turning this protection off is at your own risk.** On multiplayer servers,
+automated combat against other players is very likely to break the rules
+and be flagged by anti-cheat, and **can lead to a ban**. Only do it on
+servers you own or where you have explicit permission.
+
+The protection checks what is under your crosshair. A spear thrust can also
+hit other entities along its line, so even with the protection on, don't
+rely on it to spare a player standing behind your target.
+
+The older separate `_AP` ("attacks players") builds are no longer
+maintained. Their past releases remain on the
+[Releases](../../releases) page.
 
 ## Building from source
 

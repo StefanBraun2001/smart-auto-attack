@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
@@ -226,11 +227,11 @@ public class AutoAttackLogic {
 
 		Entity target = resolveTarget(client, config);
 		// Independent of requireTargetDetected: in blind-swing mode (that toggle off),
-		// resolveTarget()'s player exclusion still blocks the actual attack packet, but
+		// resolveTarget()'s player protection still blocks the actual attack packet, but
 		// blind swinging isn't gated on having a target at all, so the arm would still
 		// visibly swing while aimed at a player even though nothing gets hit. Checked
 		// separately here so the swing itself is suppressed too, not just the damage.
-		boolean crosshairOnPlayer = isCrosshairOnPlayer(client);
+		boolean crosshairOnPlayer = config.preventPlayerTargeting && isCrosshairOnPlayer(client);
 		PiercingWeapon piercingWeapon = player.getMainHandItem().get(DataComponents.PIERCING_WEAPON);
 		// Unlike other weapons, vanilla only lands a spear thrust once the attack cooldown
 		// is fully recharged - a partially-charged stab just does nothing. Force the full
@@ -313,12 +314,17 @@ public class AutoAttackLogic {
 		SwingAnimation swingAnimation = player.getMainHandItem().getAttackAnimation();
 		if (piercingWeapon != null) {
 			client.gameMode.piercingAttack(swingAnimation, piercingWeapon);
-			player.swing(InteractionHand.MAIN_HAND, swingAnimation, false);
 		} else {
 			if (target != null) {
 				client.gameMode.attack(player, target);
 			}
+			// Since 26.3, swing() only animates locally - the punch packet is what makes the
+			// server show the swing to others. It must follow the attack packet, because the
+			// server also resets the attack cooldown when it receives it.
 			player.swing(InteractionHand.MAIN_HAND, swingAnimation, false);
+			if (client.getConnection() != null) {
+				client.getConnection().send(ServerboundPunchPacket.INSTANCE);
+			}
 		}
 
 		hitCount++;
@@ -361,15 +367,10 @@ public class AutoAttackLogic {
 			return null;
 		}
 		Entity target = ((EntityHitResult) client.hitResult).getEntity();
-		// Hardcoded, not configurable, and checked unconditionally - deliberately
-		// outside the requireTargetDetected branch below, since that branch is
-		// skipped entirely in "blind swing" mode (requireTargetDetected off) and
-		// would otherwise let a player slip through unfiltered. Required for
-		// Modrinth Content Rules 3.3d (automatic/assisted PvP combat needs a
-		// server-side opt-in, which this mod does not implement) - see the
-		// separate "_AP" ("attacks players") build on GitHub only for anyone who
-		// wants this removed at their own risk.
-		if (target instanceof Player) {
+		// Deliberately outside the requireTargetDetected branch below, since that
+		// branch is skipped entirely in "blind swing" mode (requireTargetDetected
+		// off) and would otherwise let a player slip through unfiltered.
+		if (config.preventPlayerTargeting && target instanceof Player) {
 			return null;
 		}
 		if (config.requireTargetDetected && !passesFilter(target, config)) {

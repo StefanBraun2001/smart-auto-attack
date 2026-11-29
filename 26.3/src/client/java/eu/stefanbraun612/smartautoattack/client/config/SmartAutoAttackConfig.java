@@ -106,6 +106,10 @@ public class SmartAutoAttackConfig implements ConfigData {
 
 	// --- Targeting ---
 
+	// Applies on top of the filter list below. Turning it off lets players be treated
+	// like any other entity.
+	public boolean preventPlayerTargeting = true;
+
 	public enum TargetFilterMode {
 		BLACKLIST,
 		WHITELIST
