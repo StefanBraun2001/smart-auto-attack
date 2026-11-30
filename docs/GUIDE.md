@@ -213,6 +213,27 @@ The older separate `_AP` ("attacks players") builds are no longer
 maintained. Their past releases remain on the
 [Releases](../../../releases) page.
 
+## Villager and iron golem protection
+
+**Protect villagers and iron golems** (Targeting tab, default: on): the mod
+never attacks a villager (any profession or biome type, including babies),
+a wandering trader or an iron golem under your crosshair, and doesn't even
+swing while it's on one. This also applies in blind-swing mode (Require
+target detected off), and the blacklist/whitelist can't override it. To
+attack any of them, turn the switch off; they then follow the same filter
+rules as any other entity. Presets never change this setting.
+
+Zombie villagers are **not** covered - they're hostile and common farm
+targets. Add `minecraft:zombie_villager` to the blacklist if you want them
+left alone, e.g. while curing one.
+
+**It is not a complete safeguard.** The protection only checks what is under
+your crosshair:
+
+- **Sweep attacks:** a fully charged sword hit can also damage mobs close to
+  your target, including a protected one.
+- **Spears:** a thrust can also hit other entities along its line.
+
 ## Auto-eat
 
 **Auto-eat enabled** (default: on) is a master switch, separate from the

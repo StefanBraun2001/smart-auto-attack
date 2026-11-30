@@ -320,6 +320,13 @@ public class SmartAutoAttackConfigScreen {
 				.setSaveConsumer(v -> config.preventPlayerTargeting = v)
 				.build());
 
+		targeting.addEntry(entryBuilder
+				.startBooleanToggle(option("protectVillagersAndGolems"), config.protectVillagersAndGolems)
+				.setDefaultValue(defaults.protectVillagersAndGolems)
+				.setTooltip(tooltip("protectVillagersAndGolems"))
+				.setSaveConsumer(v -> config.protectVillagersAndGolems = v)
+				.build());
+
 		EnumListEntry<SmartAutoAttackConfig.TargetFilterMode> filterMode = entryBuilder
 				.startEnumSelector(option("filterMode"), SmartAutoAttackConfig.TargetFilterMode.class, config.filterMode)
 				.setDefaultValue(defaults.filterMode)

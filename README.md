@@ -4,7 +4,7 @@ Client-side Fabric mod. Auto-attacks whatever's under your crosshair, with
 conditions on top so it doesn't overflow farms, break your sword, or hit
 things you didn't mean to.
 
-Current build: **B0.5.7** (beta), **MC 26.3 only** (26.2 support
+Current build: **B0.5.8** (beta), **MC 26.3 only** (26.2 support
 was dropped once 26.3 released; 1.20.4 support was dropped earlier, as of
 A0.4). Older 26.2 builds remain available on the
 [Releases](../../releases) page for anyone still on that version. Grab a
@@ -66,6 +66,8 @@ Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
 - Entity blacklist/whitelist, with an optional one-click exclusion for every
   boat/minecart variant under blacklist mode, and player protection that is
   on by default (see below).
+- **Protect villagers and iron golems** (on by default): see
+  [Villager and iron golem protection](#villager-and-iron-golem-protection).
 - Auto-eat with a configurable hunger threshold, either from one fixed
   slot or the first eligible food anywhere in the hotbar, and a choice of
   how much to eat per trigger: one bite, as much as won't waste nutrition
@@ -112,6 +114,18 @@ rely on it to spare a player standing behind your target.
 The older separate `_AP` ("attacks players") builds are no longer
 maintained. Their past releases remain on the
 [Releases](../../releases) page.
+
+## Villager and iron golem protection
+
+**Protect villagers and iron golems** (Targeting tab, on by default) stops
+the mod from attacking or swinging at a villager, wandering trader or iron
+golem under your crosshair. It applies in blind-swing mode too, and the
+blacklist/whitelist can't override it. Turn it off to attack any of them.
+Zombie villagers aren't covered.
+
+**It is not a complete safeguard.** It only checks what is under your
+crosshair: a sword's sweep attack can still damage a protected mob close to
+your target, and a spear thrust can hit one along its line.
 
 ## Building from source
 

@@ -106,6 +106,9 @@
 	"text.autoconfig.smartautoattack.option.preventPlayerTargeting": "Prevent player targeting",
 	"text.autoconfig.smartautoattack.option.preventPlayerTargeting.@Tooltip": "On (default): never attacks or swings at a player under the crosshair. Off: players follow the filter list like any other entity. Turning this off is at your own risk and can get you banned on multiplayer servers.",
 
+	"text.autoconfig.smartautoattack.option.protectVillagersAndGolems": "Protect villagers and iron golems",
+	"text.autoconfig.smartautoattack.option.protectVillagersAndGolems.@Tooltip": "On (default): never attacks or swings at a villager, wandering trader or iron golem under the crosshair, whatever the filter list says. Sweep attacks and spear thrusts can still hit them nearby.",
+
 	"text.autoconfig.smartautoattack.option.filterMode": "Target filter mode",
 	"text.autoconfig.smartautoattack.option.filterMode.@Tooltip": "BLACKLIST: attack anything except the list below. WHITELIST: only attack the list below.",
 

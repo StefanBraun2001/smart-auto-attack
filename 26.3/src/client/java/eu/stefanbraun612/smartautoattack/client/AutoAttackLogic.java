@@ -14,6 +14,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.monster.creaking.Creaking;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -227,11 +229,11 @@ public class AutoAttackLogic {
 
 		Entity target = resolveTarget(client, config);
 		// Independent of requireTargetDetected: in blind-swing mode (that toggle off),
-		// resolveTarget()'s player protection still blocks the actual attack packet, but
-		// blind swinging isn't gated on having a target at all, so the arm would still
-		// visibly swing while aimed at a player even though nothing gets hit. Checked
-		// separately here so the swing itself is suppressed too, not just the damage.
-		boolean crosshairOnPlayer = config.preventPlayerTargeting && isCrosshairOnPlayer(client);
+		// resolveTarget()'s protection still blocks the actual attack packet, but blind
+		// swinging isn't gated on having a target at all, so the swing would still reach a
+		// protected entity (a spear thrust even deals damage). Checked separately here so
+		// the swing itself is suppressed too, not just the attack packet.
+		boolean crosshairOnProtected = isCrosshairOnProtected(client, config);
 		PiercingWeapon piercingWeapon = player.getMainHandItem().get(DataComponents.PIERCING_WEAPON);
 		// Unlike other weapons, vanilla only lands a spear thrust once the attack cooldown
 		// is fully recharged - a partially-charged stab just does nothing. Force the full
@@ -245,7 +247,7 @@ public class AutoAttackLogic {
 				: config.attackCadenceMode;
 
 		if (effectiveCadenceMode == SmartAutoAttackConfig.AttackCadenceMode.DEFAULT) {
-			if (crosshairOnPlayer) {
+			if (crosshairOnProtected) {
 				return;
 			}
 			if (target == null && config.requireTargetDetected) {
@@ -260,7 +262,7 @@ public class AutoAttackLogic {
 				ticksUntilNextAttack--;
 				return;
 			}
-			if (crosshairOnPlayer) {
+			if (crosshairOnProtected) {
 				return; // stays at 0 ("ready"), same as the no-target case below
 			}
 			if (target == null && config.requireTargetDetected) {
@@ -278,10 +280,19 @@ public class AutoAttackLogic {
 
 	// Separate from resolveTarget() because that method also runs when the crosshair is
 	// on nothing at all (blind-swing mode) - this specifically distinguishes "nothing
-	// there" (still swings blindly) from "a player is there" (never swings, full stop).
-	private static boolean isCrosshairOnPlayer(Minecraft client) {
+	// there" (still swings blindly) from "something protected is there" (never swings).
+	private static boolean isCrosshairOnProtected(Minecraft client, SmartAutoAttackConfig config) {
 		return client.hitResult != null && client.hitResult.getType() == HitResult.Type.ENTITY
-				&& ((EntityHitResult) client.hitResult).getEntity() instanceof Player;
+				&& isProtected(((EntityHitResult) client.hitResult).getEntity(), config);
+	}
+
+	// The two guard switches. They apply on top of the filter list. AbstractVillager
+	// covers villagers and wandering traders, but not zombie villagers.
+	private static boolean isProtected(Entity entity, SmartAutoAttackConfig config) {
+		if (config.preventPlayerTargeting && entity instanceof Player) {
+			return true;
+		}
+		return config.protectVillagersAndGolems && (entity instanceof AbstractVillager || entity instanceof IronGolem);
 	}
 
 	// Reuses the exact same crosshair pick vanilla itself uses to decide what a real attack
@@ -369,8 +380,8 @@ public class AutoAttackLogic {
 		Entity target = ((EntityHitResult) client.hitResult).getEntity();
 		// Deliberately outside the requireTargetDetected branch below, since that
 		// branch is skipped entirely in "blind swing" mode (requireTargetDetected
-		// off) and would otherwise let a player slip through unfiltered.
-		if (config.preventPlayerTargeting && target instanceof Player) {
+		// off) and would otherwise let a protected entity slip through unfiltered.
+		if (isProtected(target, config)) {
 			return null;
 		}
 		if (config.requireTargetDetected && !passesFilter(target, config)) {

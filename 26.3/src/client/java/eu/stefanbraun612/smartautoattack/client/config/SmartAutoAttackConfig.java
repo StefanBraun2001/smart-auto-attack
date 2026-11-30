@@ -110,6 +110,9 @@ public class SmartAutoAttackConfig implements ConfigData {
 	// like any other entity.
 	public boolean preventPlayerTargeting = true;
 
+	// Villagers, wandering traders and iron golems. Also applies on top of the filter list.
+	public boolean protectVillagersAndGolems = true;
+
 	public enum TargetFilterMode {
 		BLACKLIST,
 		WHITELIST
