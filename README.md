@@ -4,12 +4,12 @@ Client-side Fabric mod. Auto-attacks whatever's under your crosshair, with
 conditions on top so it doesn't overflow farms, break your sword, or hit
 things you didn't mean to.
 
-Current build: **B0.5.8** (beta), **MC 26.3 only** (26.2 support
-was dropped once 26.3 released; 1.20.4 support was dropped earlier, as of
-A0.4). Older 26.2 builds remain available on the
-[Releases](../../releases) page for anyone still on that version. Grab a
+Current build: **B0.5.9** (beta), **MC 26.4 only** (26.3 and
+26.2 support were dropped once newer versions released; 1.20.4 support was
+dropped earlier, as of A0.4). Older 26.3 and 26.2 builds remain available on
+the [Releases](../../releases) page for anyone still on those versions. Grab a
 built jar from the [Releases](../../releases) page, or build from source
-with `./gradlew build` inside `26.3/`. See [docs/GUIDE.md](docs/GUIDE.md)
+with `./gradlew build` inside `26.4/`. See [docs/GUIDE.md](docs/GUIDE.md)
 for a full walkthrough of every setting.
 
 **This mod is made for mob farms, not PVP.** Its purpose is to make AFK
@@ -24,12 +24,15 @@ Releases is the only distribution channel going forward.
 
 ## Install
 
-Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
-(required) and, optionally, **Mod Menu**.
+Needs Fabric Loader + **Fabric API**. **Cloth Config API** (in-game config
+screen) and **Mod Menu** are optional: without Cloth Config the mod still
+runs, and you can edit `config/smartautoattack.json` with the standalone
+[config editor](tools/config-editor.html).
 
 ## Features
 
-- Toggle keybind (default **J**), Cloth Config screen + Mod Menu entry.
+- Toggle keybind (default **J**), Cloth Config screen (optional) + Mod Menu entry, or the standalone
+  [HTML config editor](tools/config-editor.html) when Cloth Config isn't installed.
 - Attack cadence: vanilla-cooldown-timed (default), fixed interval, or
   random interval, with an "always fully charge" safeguard against weak/
   discharged hits.
@@ -130,11 +133,11 @@ your target, and a spear thrust can hit one along its line.
 ## Building from source
 
 ```
-cd 26.3
+cd 26.4
 ./gradlew build
 ```
 
-Built jar lands in `26.3/build/libs/`. Needs JDK 25.
+Built jar lands in `26.4/build/libs/`. Needs JDK 25.
 
 ## Credits
 

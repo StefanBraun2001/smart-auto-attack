@@ -1,7 +1,7 @@
 package eu.stefanbraun612.smartautoattack.client;
 
+import eu.stefanbraun612.smartautoattack.client.config.ConfigStore;
 import eu.stefanbraun612.smartautoattack.client.config.SmartAutoAttackConfig;
-import me.shedaniel.autoconfig.AutoConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -83,7 +83,7 @@ public class AutoEatLogic {
 			return;
 		}
 
-		SmartAutoAttackConfig config = AutoConfig.getConfigHolder(SmartAutoAttackConfig.class).getConfig();
+		SmartAutoAttackConfig config = ConfigStore.get();
 		int foodLevel = player.getFoodData().getFoodLevel();
 
 		if (forceFullHunger) {

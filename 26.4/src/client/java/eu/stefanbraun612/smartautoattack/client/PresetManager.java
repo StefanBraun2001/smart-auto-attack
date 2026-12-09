@@ -15,7 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
-// Separate from Cloth Config's own JSON file since presets are named snapshots of a
+// Separate from the main config JSON file since presets are named snapshots of a
 // subset of the config, not the live config itself.
 public class PresetManager {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

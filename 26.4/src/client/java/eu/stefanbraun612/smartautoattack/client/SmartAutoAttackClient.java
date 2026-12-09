@@ -1,9 +1,8 @@
 package eu.stefanbraun612.smartautoattack.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import eu.stefanbraun612.smartautoattack.client.config.ConfigStore;
 import eu.stefanbraun612.smartautoattack.client.config.SmartAutoAttackConfig;
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -30,7 +29,7 @@ public class SmartAutoAttackClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		SmartAutoAttackSounds.init();
-		AutoConfig.register(SmartAutoAttackConfig.class, GsonConfigSerializer::new);
+		ConfigStore.load();
 
 		KeyMapping.Category category = KeyMapping.Category.register(
 				Identifier.fromNamespaceAndPath(MOD_ID, "main"));
@@ -52,7 +51,7 @@ public class SmartAutoAttackClient implements ClientModInitializer {
 				joinSettleTicksLeft = 60;
 				return;
 			}
-			SmartAutoAttackConfig config = AutoConfig.getConfigHolder(SmartAutoAttackConfig.class).getConfig();
+			SmartAutoAttackConfig config = ConfigStore.get();
 			if (config.resumeAfterManualReconnect) {
 				joinSettleTicksLeft = 60;
 			} else {
@@ -98,7 +97,7 @@ public class SmartAutoAttackClient implements ClientModInitializer {
 		enabled = value;
 		AutoAttackLogic.reset();
 		AutoEatLogic.reset();
-		SmartAutoAttackConfig config = AutoConfig.getConfigHolder(SmartAutoAttackConfig.class).getConfig();
+		SmartAutoAttackConfig config = ConfigStore.get();
 		FeedbackUtil.send(client, config, value ? "Smart Auto Attack: ON" : "Smart Auto Attack: OFF");
 	}
 }

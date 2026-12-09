@@ -1,13 +1,9 @@
 package eu.stefanbraun612.smartautoattack.client.config;
 
-import me.shedaniel.autoconfig.ConfigData;
-import me.shedaniel.autoconfig.annotation.Config;
-
 import java.util.ArrayList;
 import java.util.List;
 
-@Config(name = "smartautoattack")
-public class SmartAutoAttackConfig implements ConfigData {
+public class SmartAutoAttackConfig {
 
 	// --- Attack cadence ---
 

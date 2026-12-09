@@ -1,7 +1,7 @@
 package eu.stefanbraun612.smartautoattack.client;
 
+import eu.stefanbraun612.smartautoattack.client.config.ConfigStore;
 import eu.stefanbraun612.smartautoattack.client.config.SmartAutoAttackConfig;
-import me.shedaniel.autoconfig.AutoConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.component.DataComponents;
@@ -109,7 +109,7 @@ public class AutoAttackLogic {
 	}
 
 	public static void tick(Minecraft client) {
-		SmartAutoAttackConfig config = AutoConfig.getConfigHolder(SmartAutoAttackConfig.class).getConfig();
+		SmartAutoAttackConfig config = ConfigStore.get();
 		Player player = client.player;
 		ClientLevel world = client.level;
 		if (player == null || world == null || client.gameMode == null) {

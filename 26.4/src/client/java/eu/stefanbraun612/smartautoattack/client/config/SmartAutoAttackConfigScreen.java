@@ -2,8 +2,6 @@ package eu.stefanbraun612.smartautoattack.client.config;
 
 import eu.stefanbraun612.smartautoattack.client.AttackPreset;
 import eu.stefanbraun612.smartautoattack.client.PresetManager;
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.ConfigHolder;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
@@ -18,7 +16,7 @@ import java.util.Set;
 /**
  * Hand-built (not annotation-generated) Cloth Config screen, so that fields can be
  * grouped into tabs and dependent fields can be hidden via Requirement - neither is
- * possible with AutoConfig's reflection-based screen generation.
+ * possible with a reflection-based screen generator.
  */
 public class SmartAutoAttackConfigScreen {
 
@@ -37,8 +35,7 @@ public class SmartAutoAttackConfigScreen {
 	}
 
 	public static Screen build(Screen parent) {
-		ConfigHolder<SmartAutoAttackConfig> holder = AutoConfig.getConfigHolder(SmartAutoAttackConfig.class);
-		SmartAutoAttackConfig config = holder.getConfig();
+		SmartAutoAttackConfig config = ConfigStore.get();
 		SmartAutoAttackConfig defaults = new SmartAutoAttackConfig();
 
 		ConfigBuilder builder = ConfigBuilder.create()
@@ -493,7 +490,7 @@ public class SmartAutoAttackConfigScreen {
 			if (!deletePresetName[0].isBlank()) {
 				PresetManager.delete(deletePresetName[0]);
 			}
-			holder.save();
+			ConfigStore.save();
 		});
 
 		return builder.build();
