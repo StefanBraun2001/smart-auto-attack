@@ -4,7 +4,7 @@ Client-side Fabric mod. Auto-attacks whatever's under your crosshair, with
 conditions on top so it doesn't overflow farms, break your sword, or hit
 things you didn't mean to.
 
-Current build: **B0.5.9** (beta), **MC 26.4 only** (26.3 and
+Current build: **B0.5.10** (beta), **MC 26.4 only** (26.3 and
 26.2 support were dropped once newer versions released; 1.20.4 support was
 dropped earlier, as of A0.4). Older 26.3 and 26.2 builds remain available on
 the [Releases](../../releases) page for anyone still on those versions. Grab a
@@ -71,6 +71,8 @@ runs, and you can edit `config/smartautoattack.json` with the standalone
   on by default (see below).
 - **Protect villagers and iron golems** (on by default): see
   [Villager and iron golem protection](#villager-and-iron-golem-protection).
+- **Skip invisible entities** (on by default): never attacks or swings at
+  anything invisible under your crosshair, in blind-swing mode too.
 - Auto-eat with a configurable hunger threshold, either from one fixed
   slot or the first eligible food anywhere in the hotbar, and a choice of
   how much to eat per trigger: one bite, as much as won't waste nutrition

@@ -109,6 +109,9 @@
 	"text.autoconfig.smartautoattack.option.protectVillagersAndGolems": "Protect villagers and iron golems",
 	"text.autoconfig.smartautoattack.option.protectVillagersAndGolems.@Tooltip": "On (default): never attacks or swings at a villager, wandering trader or iron golem under the crosshair, whatever the filter list says. Sweep attacks and spear thrusts can still hit them nearby.",
 
+	"text.autoconfig.smartautoattack.option.skipInvisible": "Skip invisible entities",
+	"text.autoconfig.smartautoattack.option.skipInvisible.@Tooltip": "On (default): never attacks or swings at an invisible entity under the crosshair, whatever the filter list says. Sweep attacks and spear thrusts can still hit them nearby.",
+
 	"text.autoconfig.smartautoattack.option.filterMode": "Target filter mode",
 	"text.autoconfig.smartautoattack.option.filterMode.@Tooltip": "BLACKLIST: attack anything except the list below. WHITELIST: only attack the list below.",
 

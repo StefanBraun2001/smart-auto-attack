@@ -286,9 +286,12 @@ public class AutoAttackLogic {
 				&& isProtected(((EntityHitResult) client.hitResult).getEntity(), config);
 	}
 
-	// The two guard switches. They apply on top of the filter list. AbstractVillager
+	// The guard switches. They apply on top of the filter list. AbstractVillager
 	// covers villagers and wandering traders, but not zombie villagers.
 	private static boolean isProtected(Entity entity, SmartAutoAttackConfig config) {
+		if (config.skipInvisible && entity.isInvisible()) {
+			return true;
+		}
 		if (config.preventPlayerTargeting && entity instanceof Player) {
 			return true;
 		}

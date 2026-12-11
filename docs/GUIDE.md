@@ -256,6 +256,15 @@ your crosshair:
   your target, including a protected one.
 - **Spears:** a thrust can also hit other entities along its line.
 
+## Invisible entities
+
+**Skip invisible entities** (Targeting tab, default: on): the mod never
+attacks anything invisible under your crosshair (mobs, players, armor stands,
+item frames), and doesn't even swing while it's on one. This also applies in
+blind-swing mode, and the blacklist/whitelist can't override it. Presets never
+change this setting. As with the other protections, sweep attacks and spear
+thrusts can still hit invisible entities nearby.
+
 ## Auto-eat
 
 **Auto-eat enabled** (default: on) is a master switch, separate from the

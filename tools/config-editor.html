@@ -137,6 +137,8 @@ const FIELDS = [
 	  label: "Prevent player targeting", tip: "On (default): never attacks or swings at a player under the crosshair. Off: players follow the filter list like any other entity. Turning this off is at your own risk and can get you banned on multiplayer servers." },
 	{ k: "protectVillagersAndGolems", tab: "Targeting", type: "bool", def: true,
 	  label: "Protect villagers and iron golems", tip: "On (default): never attacks or swings at a villager, wandering trader or iron golem under the crosshair, whatever the filter list says. Sweep attacks and spear thrusts can still hit them nearby." },
+	{ k: "skipInvisible", tab: "Targeting", type: "bool", def: true,
+	  label: "Skip invisible entities", tip: "On (default): never attacks or swings at an invisible entity under the crosshair, whatever the filter list says. Sweep attacks and spear thrusts can still hit them nearby." },
 	{ k: "filterMode", tab: "Targeting", type: "enum", values: ["BLACKLIST", "WHITELIST"], def: "BLACKLIST",
 	  label: "Target filter mode", tip: "BLACKLIST: attack anything except the list below. WHITELIST: only attack the list below." },
 	{ k: "targetList", tab: "Targeting", type: "list", def: [],

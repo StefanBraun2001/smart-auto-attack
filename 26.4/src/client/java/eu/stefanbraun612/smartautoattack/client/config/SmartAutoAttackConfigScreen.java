@@ -324,6 +324,13 @@ public class SmartAutoAttackConfigScreen {
 				.setSaveConsumer(v -> config.protectVillagersAndGolems = v)
 				.build());
 
+		targeting.addEntry(entryBuilder
+				.startBooleanToggle(option("skipInvisible"), config.skipInvisible)
+				.setDefaultValue(defaults.skipInvisible)
+				.setTooltip(tooltip("skipInvisible"))
+				.setSaveConsumer(v -> config.skipInvisible = v)
+				.build());
+
 		EnumListEntry<SmartAutoAttackConfig.TargetFilterMode> filterMode = entryBuilder
 				.startEnumSelector(option("filterMode"), SmartAutoAttackConfig.TargetFilterMode.class, config.filterMode)
 				.setDefaultValue(defaults.filterMode)

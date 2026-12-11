@@ -109,6 +109,9 @@ public class SmartAutoAttackConfig {
 	// Villagers, wandering traders and iron golems. Also applies on top of the filter list.
 	public boolean protectVillagersAndGolems = true;
 
+	// Anything with the invisibility flag. Also applies on top of the filter list.
+	public boolean skipInvisible = true;
+
 	public enum TargetFilterMode {
 		BLACKLIST,
 		WHITELIST
