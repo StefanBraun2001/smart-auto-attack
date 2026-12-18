@@ -4,7 +4,7 @@ Client-side Fabric mod. Auto-attacks whatever's under your crosshair, with
 conditions on top so it doesn't overflow farms, break your sword, or hit
 things you didn't mean to.
 
-Current build: **B0.5.10** (beta), **MC 26.4 only** (26.3 and
+Current build: **0.5.10** (beta, SemVer from now on), **MC 26.4 and 26.4.1 only** (26.3 and
 26.2 support were dropped once newer versions released; 1.20.4 support was
 dropped earlier, as of A0.4). Older 26.3 and 26.2 builds remain available on
 the [Releases](../../releases) page for anyone still on those versions. Grab a
